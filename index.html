@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Color Trading</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+    .colors button {
+      padding: 20px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+    }
+    .red { background: red; }
+    .green { background: green; }
+    .blue { background: blue; }
+  </style>
+</head>
+<body>
+
+<h1>🎨 Color Trading Game</h1>
+
+<p>Balance: ₹<span id="balance">100</span></p>
+
+<div class="colors">
+  <button class="red" onclick="placeBet('red')">Red</button>
+  <button class="green" onclick="placeBet('green')">Green</button>
+  <button class="blue" onclick="placeBet('blue')">Blue</button>
+</div>
+
+<p id="result"></p>
+
+<script>
+let balance = 100;
+
+function placeBet(color) {
+  fetch('/play', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ color })
+  })
+  .then(res => res.json())
+  .then(data => {
+    balance = data.balance;
+    document.getElementById("balance").innerText = balance;
+    document.getElementById("result").innerText =
+      `Result: ${data.result} | ${data.message}`;
+  });
+}
+</script>
+
+</body>
+</html>
